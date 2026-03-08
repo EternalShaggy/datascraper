@@ -1,0 +1,210 @@
+General Outline
+
+Website Summary
+
+-   **Purpose:** A simple, user-friendly web application that allows
+    traders and analysts to download historical NQ (Nasdaq-100 E-mini)
+    futures candlestick data in CSV format.
+
+-   **Main Objective:** Enable users to quickly extract candlestick data
+    (15-minute to 1-hour intervals) for NQ futures without requiring
+    coding knowledge or complex API integrations.
+
+-   **Problem Solved:** Eliminates the need for manual data collection,
+    complex API configurations, or expensive data subscriptions. Users
+    get clean, formatted CSV files ready for analysis in seconds.
+
+-   **Target Audience:** Day traders, swing traders, quantitative
+    analysts, and financial researchers who need historical NQ futures
+    data for backtesting, strategy development, or market analysis.
+
+-   **Key Features:**
+
+○ Candlestick interval selection (15min, 30min, 1hr)
+
+○ Date range picker for historical data retrieval
+
+○ One-click CSV download functionality
+
+○ Clean, intuitive interface with minimal steps
+
+○ Real-time data fetching using Yahoo Finance API (via yfinance)
+
+Tech Stack
+
+Front End
+
+-   **Framework:** React.js (for dynamic UI components and state
+    management)
+
+-   **Styling:** Tailwind CSS (for rapid, responsive design) or CSS
+    Modules
+
+-   **UI Components:**
+
+○ Date picker component (React DatePicker)
+
+○ Dropdown/select menu for candlestick intervals
+
+○ Download button with loading states
+
+Back End
+
+-   **Framework:** Flask (Python) or Express.js (Node.js)
+
+-   **Data Fetching Library:** yfinance (Python library for Yahoo
+    Finance API)
+
+-   **Server Type:** RESTful API with endpoint for data retrieval
+
+-   **Key Functions:**
+
+○ Fetch candlestick data from Yahoo Finance
+
+○ Format data into CSV structure
+
+○ Handle date validation and interval limits
+
+○ Return CSV file as downloadable response
+
+Database
+
+-   **Type:** Not required for MVP (data is fetched on-demand)
+
+-   **Optional (Future Enhancement):** PostgreSQL or MongoDB for caching
+    frequently requested data ranges to improve performance and reduce
+    API calls
+
+Hosting
+
+-   **Front End Hosting:** Vercel or Netlify (optimized for React
+    deployments)
+
+-   **Back End Hosting:** Railway, Render, or AWS EC2 (for Flask/Express
+    server)
+
+-   **Deployment Approach:** CI/CD pipeline using GitHub Actions for
+    automated testing and deployment
+
+API
+
+-   **External APIs:**
+
+○ Yahoo Finance (via yfinance library) - Free, no API key required
+
+○ Provides historical OHLCV data for NQ=F ticker
+
+-   **Internal API Endpoints:**
+
+○ POST /api/fetch-data
+
+• Request body: { interval: \'15m\', startDate: \'YYYY-MM-DD\', endDate:
+\'YYYY-MM-DD\' }
+
+• Response: CSV file download
+
+Requirements Gathering
+
+Functional Requirements
+
+-   **Interval Selection:**
+
+○ Users can select candlestick intervals: 15 minutes, 30 minutes, or 1
+hour
+
+○ Dropdown menu with clear labels
+
+-   **Date Range Selection:**
+
+○ Users can select start and end dates using a date picker
+
+○ Date validation to prevent invalid ranges (e.g., end date before start
+date)
+
+○ Display warnings for exceeding Yahoo Finance data limits:
+
+• 15min interval: max 60 days
+
+• 30min interval: max 60 days
+
+• 1hr interval: max 730 days
+
+-   **Data Fetching:**
+
+○ Backend fetches NQ futures data (ticker: NQ=F) from Yahoo Finance
+
+○ Data includes: Date/Time, Open, High, Low, Close, Volume
+
+○ Loading indicator displayed during data fetch
+
+-   **CSV Download:**
+
+○ Users receive a formatted CSV file with candlestick data
+
+○ Filename format:
+NQ_Futures\_\[interval\]\_\[startDate\]\_to\_\[endDate\].csv
+
+○ Automatic download trigger upon successful data retrieval
+
+-   **Error Handling:**
+
+○ Display user-friendly error messages for:
+
+• Invalid date ranges
+
+• API rate limiting or connection failures
+
+• No data available for selected range
+
+Non-Functional Requirements
+
+-   **Performance:**
+
+○ Target response time: \< 5 seconds for typical data requests
+
+○ Implement request caching for frequently accessed date ranges
+
+○ Optimize CSV generation for large datasets
+
+-   **Security:**
+
+○ Input validation to prevent injection attacks
+
+○ Rate limiting on API endpoints to prevent abuse
+
+○ HTTPS enforcement for all data transmission
+
+-   **Responsiveness:**
+
+○ Mobile-first design approach
+
+○ Fully responsive layout for mobile, tablet, and desktop
+
+○ Breakpoints: Mobile (320px+), Tablet (768px+), Desktop (1024px+)
+
+-   **Scalability:**
+
+○ Architecture supports horizontal scaling for increased traffic
+
+○ Consider implementing data caching layer for future growth
+
+○ Modular codebase allows easy addition of new features (e.g., more
+tickers, intervals)
+
+-   **Maintainability:**
+
+○ Clean, documented code following industry best practices
+
+○ Modular component design for easy updates and testing
+
+○ Version control with Git and GitHub
+
+○ Comprehensive error logging for debugging
+
+-   **Usability:**
+
+○ Intuitive UI requiring no technical knowledge
+
+○ Clear instructions and tooltips where needed
+
+○ Maximum 3 clicks from landing to CSV download
